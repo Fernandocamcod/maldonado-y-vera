@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🏠 Casa Feliz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800;900&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     PANTALLA INICIO
+     ══════════════════════════════════ -->
+<div id="screen-start" class="screen active">
+  <div class="start-bg">
+    <div class="bubble b1"></div><div class="bubble b2"></div>
+    <div class="bubble b3"></div><div class="bubble b4"></div>
+    <div class="bubble b5"></div>
+    <div class="cloud cl1">☁️</div>
+    <div class="cloud cl2">⛅</div>
+    <div class="floaty fe1">🧹</div>
+    <div class="floaty fe2">🧺</div>
+    <div class="floaty fe3">🪣</div>
+    <div class="floaty fe4">💧</div>
+    <div class="star-float sf1">⭐</div>
+    <div class="star-float sf2">🌟</div>
+  </div>
+
+  <div class="start-content">
+    <!-- Título solo con imagen grande, sin texto que leer -->
+    <div class="big-house">🏠</div>
+    <div class="title-wrap">
+      <span class="title-text">Casa</span>
+      <span class="title-text t2">Feliz</span>
+    </div>
+
+    <!-- Personajes con nombres hablados, no leídos -->
+    <div class="chars-intro">
+      <div class="intro-char" id="charLuisito">
+        <div class="char-bubble">¡Hola!</div>
+        <span class="char-big">🧒</span>
+        <span class="char-tag">Luisito</span>
+      </div>
+      <div class="intro-char" id="charSofia">
+        <div class="char-bubble">¡Juega!</div>
+        <span class="char-big">👧</span>
+        <span class="char-tag">Sofía</span>
+      </div>
+    </div>
+
+    <button class="btn-mega-play" id="btnStart">
+      <span class="play-icon">▶</span>
+    </button>
+    <div class="tap-hint">👆 ¡Toca para jugar!</div>
+
+    <!-- Botón de voz grande y visible -->
+    <button class="btn-voice-big" id="btnVoiceToggle">🔊</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     PANTALLA SELECCIÓN DE HABITACIÓN
+     ══════════════════════════════════ -->
+<div id="screen-levels" class="screen">
+  <div class="levels-bg">
+    <div class="lb lb1"></div><div class="lb lb2"></div>
+  </div>
+
+  <!-- Personaje guía en la parte superior -->
+  <div class="guide-row">
+    <div class="guide-char" id="guideChar">🧒</div>
+    <div class="guide-bubble" id="guideBubble">
+      <span id="guideTxt">¿Dónde quieres ayudar?</span>
+    </div>
+  </div>
+
+  <div class="rooms-grid">
+    <div class="room-card rc-cocina" data-level="cocina">
+      <div class="room-deco">🥄🍴</div>
+      <div class="room-emoji">🍳</div>
+      <div class="room-name">Cocina</div>
+      <div class="room-stars" id="stars-cocina">☆☆☆</div>
+    </div>
+    <div class="room-card rc-sala" data-level="sala">
+      <div class="room-deco">📺🎮</div>
+      <div class="room-emoji">🛋️</div>
+      <div class="room-name">Sala</div>
+      <div class="room-stars" id="stars-sala">☆☆☆</div>
+    </div>
+    <div class="room-card rc-cuarto" data-level="cuarto">
+      <div class="room-deco">👕📚</div>
+      <div class="room-emoji">🛏️</div>
+      <div class="room-name">Cuarto</div>
+      <div class="room-stars" id="stars-cuarto">☆☆☆</div>
+    </div>
+    <div class="room-card rc-jardin" data-level="jardin">
+      <div class="room-deco">🌸🦋</div>
+      <div class="room-emoji">🌱</div>
+      <div class="room-name">Jardín</div>
+      <div class="room-stars" id="stars-jardin">☆☆☆</div>
+    </div>
+  </div>
+
+  <button class="btn-home" id="btnBackFromLevels">🏠</button>
+</div>
+
+
+<!-- ══════════════════════════════════
+     PANTALLA DE JUEGO
+     ══════════════════════════════════ -->
+<div id="screen-game" class="screen">
+
+  <!-- Header compacto -->
+  <div class="game-header" id="gameHeader">
+    <button class="btn-home-sm" id="btnBackFromGame">🏠</button>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+    <div class="score-tag">⭐<span id="scoreNum">0</span></div>
+    <!-- Botón para REPETIR la pregunta en voz alta -->
+    <button class="btn-repeat" id="btnRepeat" title="Repetir pregunta">🔊</button>
+  </div>
+
+  <!-- Personaje + burbuja de pregunta GRANDE -->
+  <div class="q-area">
+    <div class="q-char-wrap">
+      <div class="q-char" id="qChar">🧒</div>
+      <div class="q-shadow"></div>
+    </div>
+    <div class="q-bubble" id="qBubble">
+      <p class="q-text" id="qText">…</p>
+    </div>
+  </div>
+
+  <!-- Opciones: SOLO emojis grandes, sin texto -->
+  <div class="opts-grid" id="optsGrid">
+    <!-- generado por JS -->
+  </div>
+
+  <!-- Feedback -->
+  <div class="fb-overlay" id="fbOverlay">
+    <div class="fb-box" id="fbBox">
+      <div class="fb-icon" id="fbIcon">🎉</div>
+      <div class="fb-msg"  id="fbMsg">¡Muy bien!</div>
+      <div class="fb-fact" id="fbFact"></div>
+      <button class="btn-next" id="btnNext">▶▶</button>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════
+     PANTALLA RESULTADO
+     ══════════════════════════════════ -->
+<div id="screen-result" class="screen">
+  <div class="res-bg">
+    <div class="rb rb1"></div><div class="rb rb2"></div>
+  </div>
+  <div class="res-content">
+    <div class="res-emoji" id="resEmoji">🏆</div>
+    <div class="res-stars" id="resStars">⭐⭐⭐</div>
+    <div class="res-score-wrap">
+      <span class="res-score-num" id="resScore">4</span>
+      <span class="res-score-of">/ 4</span>
+    </div>
+    <div class="res-btns">
+      <button class="btn-retry"  id="btnRetry">🔄</button>
+      <button class="btn-rooms"  id="btnLevels">🏡</button>
+    </div>
+  </div>
+  <div class="confetti-box" id="confettiBox"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
